@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA</title>
+<style>
+:root{
+--bg:#101018;--panel:#1d1b29;--card:#272438;
+--text:#f8f5ff;--muted:#b6afc9;--accent:#ad91ff;
+--border:#403951;
+}
+body.light{
+--bg:#f4f0fc;--panel:#fff;--card:#fff;
+--text:#282139;--muted:#777;--accent:#7956c9;
+--border:#ddd4ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;transition:.2s}
+header{background:var(--panel);padding:20px;
+display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:27px;font-weight:bold;color:var(--accent)}
+header small{color:var(--muted)}
+nav{display:flex;gap:7px;padding:12px;background:var(--panel);
+overflow-x:auto;position:sticky;top:0;z-index:5}
+button{background:var(--accent);color:#fff;border:0;
+border-radius:10px;padding:12px 15px;cursor:pointer;
+font-weight:bold;margin:3px}
+nav button{white-space:nowrap}
+button:active{opacity:.7}
+main{max-width:950px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);
+padding:18px;border-radius:15px;margin:13px 0}
+h1,h2,h3{color:var(--accent)}
+p{line-height:1.8;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+input,textarea{width:100%;padding:12px;margin:8px 0;
+border-radius:9px;border:1px solid var(--border);
+background:var(--bg);color:var(--text)}
+textarea{direction:ltr;text-align:left;min-height:130px;
+font-family:monospace}
+iframe{width:100%;height:240px;background:white;border:0;border-radius:10px}
+.progress{height:12px;background:var(--border);border-radius:20px;overflow:hidden}
+#progressBar{height:100%;width:0;background:var(--accent)}
+.option{display:block;margin:12px 0;color:var(--text)}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="logo">NEXORA ✦</div>
+<small>LEARN • CODE • CREATE</small>
+</div>
+<button onclick="theme()">🌙 / ☀️</button>
+</header>
+
+<nav>
+<button onclick="go('home')">الرئيسية</button>
+<button onclick="go('courses')">الدروس</button>
+<button onclick="go('editor')">المحرر</button>
+<button onclick="go('quiz')">الاختبارات</button>
+<button onclick="go('projects')">المشاريع</button>
+<button onclick="go('certificate')">الشهادة</button>
+<button onclick="go('account')">حسابي</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+<div class="card">
+<h1>أهلاً بك في NEXORA 👋</h1>
+<p>ابدئي رحلتك في البرمجة من الصفر، وتعلمي مهارات صناعة المواقع.</p>
+<button onclick="go('courses')">ابدئي التعلم</button>
+</div>
+<div class="grid">
+<div class="card"><h3>⭐ النقاط</h3><h2 id="points">0</h2></div>
+<div class="card"><h3>📚 الدروس المكتملة</h3><h2 id="done">0</h2></div>
+<div class="card"><h3>🏆 الإنجازات</h3><h2 id="badges">0</h2></div>
+</div>
+<div class="card">
+<h3>تقدمك</h3>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText">0%</p>
+</div>
+</section>
+
+<section class="page" id="courses">
+<h1>📚 مسارات البرمجة</h1>
+<div class="grid">
+<div class="card">
+<h2>HTML</h2>
+<p>تعلمي بناء صفحات الإنترنت.</p>
+<button onclick="lesson('html')">فتح الدروس</button>
+</div>
+<div class="card">
+<h2>CSS</h2>
+<p>تعلمي تنسيق المواقع والألوان.</p>
+<button onclick="lesson('css')">فتح الدروس</button>
+</div>
+<div class="card">
+<h2>JavaScript</h2>
+<p>تعلمي إضافة التفاعل للمواقع.</p>
+<button onclick="lesson('js')">فتح الدروس</button>
+</div>
+</div>
+<div class="card" id="lessonBox" style="display:none">
+<h2 id="lessonTitle"></h2>
+<p id="lessonText"></p>
+<button onclick="finishLesson()">إنهاء الدرس +10 ⭐</button>
+<button onclick="go('editor')">جرّبي في المحرر</button>
+</div>
+</section>
+
+<section class="page" id="editor">
+<h1>💻 محرر الأكواد</h1>
+<div class="card">
+<h3>HTML</h3>
+<textarea id="htmlCode"><h1>Welcome to NEXORA!</h1>
+<p>My first website</p>
+<button onclick="alert('Hello!')">Click me</button></textarea>
+<h3>CSS</h3>
+<textarea id="cssCode">body {
+ background: lavender;
+ color: purple;
+ text-align: center;
+ font-family: Arial;
+ padding: 25px;
+}</textarea>
+<h3>JavaScript</h3>
+<textarea id="jsCode">console.log("Hello NEXORA!");</textarea>
+<button onclick="runCode()">▶ تشغيل</button>
+<button onclick="resetCode()">إعادة ضبط</button>
+</div>
+<div class="card">
+<h3>👀 النتيجة</h3>
+<iframe id="preview" sandbox="allow-scripts"></iframe>
+</div>
+</section>
+
+<section class="page" id="quiz">
+<h1>🧠 اختبار HTML</h1>
+<div class="card">
+<h3>1. ما لغة بناء صفحات الويب؟</h3>
+<label class="option"><input type="radio" name="q1" value="a"> CSS</label>
+<label class="option"><input type="radio" name="q1" value="b"> HTML</label>
+<label class="option"><input type="radio" name="q1" value="c"> JavaScript</label>
+</div>
+<div class="card">
+<h3>2. ما وظيفة CSS؟</h3>
+<label class="option"><input type="radio" name="q2" value="a"> تنسيق الصفحة</label>
+<label class="option"><input type="radio" name="q2" value="b"> إنشاء قاعدة بيانات</label>
+<label class="option"><input type="radio" name="q2" value="c"> تشغيل الجهاز</label>
+</div>
+<div class="card">
+<h3>3. ما الوسم المستخدم للعنوان الرئيسي؟</h3>
+<label class="option"><input type="radio" name="q3" value="a"> p</label>
+<label class="option"><input type="radio" name="q3" value="b"> img</label>
+<label class="option"><input type="radio" name="q3" value="c"> h1</label>
+</div>
+<div class="card">
+<h3>4. أي لغة تضيف التفاعل؟</h3>
+<label class="option"><input type="radio" name="q4" value="a"> CSS</label>
+<label class="option"><input type="radio" name="q4" value="b"> JavaScript</label>
+<label class="option"><input type="radio" name="q4" value="c"> HTML</label>
+</div>
+<div class="card">
+<h3>5. ما الأمر الذي يعرض رسالة؟</h3>
+<label class="option"><input type="radio" name="q5" value="a"> alert()</label>
+<label class="option"><input type="radio" name="q5" value="b"> color()</label>
+<label class="option"><input type="radio" name="q5" value="c"> style()</label>
+</div>
+<button onclick="checkQuiz()">تصحيح الاختبار</button>
+<h2 id="result"></h2>
+</section>
+
+<section class="page" id="projects">
+<h1>🚀 المشاريع العملية</h1>
+<div class="card">
+<h3>1. بطاقة شخصية</h3>
+<p>صممي بطاقة فيها عنوان وصورة ووصف.</p>
+<button onclick="project(1)">تحميل مثال في المحرر</button>
+</div>
+<div class="card">
+<h3>2. صفحة ترحيب</h3>
+<p>أنشئي صفحة ترحيبية بتصميمك.</p>
+<button onclick="project(2)">تحميل مثال في المحرر</button>
+</div>
+<div class="card">
+<h3>3. قائمة مهام</h3>
+<p>أنشئي قائمة مهام تفاعلية.</p>
+<button onclick="project(3)">تحميل مثال في المحرر</button>
+</div>
+</section>
+
+<section class="page" id="certificate">
+<h1>🏅 شهادة NEXORA</h1>
+<div class="card">
+<p>اكتبي اسمك لإنشاء شهادة مشاركة تعليمية.</p>
+<input id="certName" placeholder="اسم المتعلم">
+<button onclick="makeCertificate()">إنشاء الشهادة</button>
+</div>
+<div id="certOutput"></div>
+</section>
+
+<section class="page" id="account">
+<h1>👤 حسابي</h1>
+<div class="card">
+<p>اسم المستخدم</p>
+<input id="nameInput" placeholder="اكتبي اسمك">
+<button onclick="saveName()">حفظ الاسم</button>
+<p id="accountMessage"></p>
+<button onclick="clearProgress()">مسح التقدم</button>
+</div>
+</section>
+
+</main>
+<footer>NEXORA © 2026 — Learn. Code. Create.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let completed=JSON.parse(localStorage.getItem("nexDone")||"[]");
+let points=Number(localStorage.getItem("nexPoints")||0);
+let current="";
+const data={
+html:{
+title:"الدرس الأول: HTML",
+text:"HTML هي لغة بناء صفحات الويب. نستخدم الوسوم لكتابة العناوين والفقرات والصور والروابط. مثال: <h1>Hello</h1> لكتابة عنوان."
+},
+css:{
+title:"الدرس الأول: CSS",
+text:"CSS مسؤولة عن تنسيق صفحات الويب. يمكنك تغيير الألوان والخطوط والخلفيات. مثال: body { background: lavender; }"
+},
+js:{
+title:"الدرس الأول: JavaScript",
+text:"JavaScript لغة تضيف التفاعل للمواقع. مثال: alert('Hello'); تعرض رسالة للمستخدم."
+}
+};
+
+function go(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+const target=$(id);
+if(!target){alert("القسم غير موجود");return;}
+target.classList.add("active");
+window.scrollTo(0,0);
+}
+
+function lesson(type){
+current=type;
+$("lessonBox").style.display="block";
+$("lessonTitle").textContent=data[type].title;
+$("lessonText").textContent=data[type].text;
+$("lessonBox").scrollIntoView({behavior:"smooth"});
+}
+
+function finishLesson(){
+if(!current)return;
+if(!completed.includes(current)){
+completed.push(current);
+points+=10;
+save();
+alert("أحسنت! حصلت على 10 نقاط ⭐");
+}
+update();
+}
+
+function save(){
+localStorage.setItem("nexDone",JSON.stringify(completed));
+localStorage.setItem("nexPoints",String(points));
+}
+
+function update(){
+$("points").textContent=points;
+$("done").textContent=completed.length;
+$("badges").textContent=completed.length;
+let percent=Math.round(completed.length/3*100);
+$("progressBar").style.width=percent+"%";
+$("progressText").textContent=percent+"% مكتمل";
+$("accountMessage").textContent="مرحباً "+(localStorage.getItem("nexName")||"بك");
+}
+
+function runCode(){
+const html=$("htmlCode").value;
+const css=$("cssCode").value;
+const js=$("jsCode").value;
+const output="<!DOCTYPE html><html><head><meta charset='UTF-8'><style>"+css+"</style></head><body>"+html+"<script>"+js+"<\/script></body></html>";
+$("preview").srcdoc=output;
+}
+
+function resetCode(){
+$("htmlCode").value="<h1>Welcome to NEXORA!</h1><p>My first website</p>";
+$("cssCode").value="body { background: lavender; text-align:center; }";
+$("jsCode").value="alert('Hello NEXORA!');";
+runCode();
+}
+
+function checkQuiz(){
+const answers=["b","a","c","b","a"];
+let score=0;
+answers.forEach((answer,index)=>{
+const chosen=document.querySelector('input[name="q'+(index+1)+'"]:checked');
+if(chosen&&chosen.value===answer)score++;
+});
+$("result").textContent="نتيجتك: "+score+" من 5";
+if(score===5){
+points+=10;
+save();
+update();
+alert("ممتاز! 10 نقاط إضافية ⭐");
+}
+}
+
+function project(number){
+const examples={
+1:["<div class='card'><h1>اسمي هنا</h1><p>أنا أتعلم البرمجة!</p></div>","body{background:#eeeaff;color:#543a90;text-align:center;font-family:Arial;padding:30px}.card{padding:25px;background:white;border-radius:20px}"],
+2:["<h1>أهلاً بك في موقعي</h1><p>سعيدة بزيارتك!</p>","body{background:#171329;color:white;text-align:center;padding:50px;font-family:Arial}h1{color:#ad91ff}"],
+3:["<h1>قائمة مهامي</h1><input id='task' placeholder='مهمة جديدة'><button onclick='add()'>إضافة</button><ul id='list'></ul><script>function add(){let v=document.getElementById('task');if(v.value){let li=document.createElement('li');li.textContent=v.value;document.getElementById('list').appendChild(li);v.value='';}}<\/script>","body{font-family:Arial;text-align:center;padding:20px}li{padding:10px}"]
+};
+$("htmlCode").value=examples[number][0];
+$("cssCode").value=examples[number][1];
+$("jsCode").value="";
+go("editor");
+runCode();
+}
+
+function makeCertificate(){
+let name=$("certName").value.trim();
+if(!name){alert("اكتبي اسمك أولاً");return;}
+let box=document.createElement("div");
+box.className="card";
+box.style.cssText="text-align:center;padding:35px;border:3px solid var(--accent)";
+let title=document.createElement("h1");
+title.textContent="NEXORA";
+let subtitle=document.createElement("h2");
+subtitle.textContent="شهادة مشاركة";
+let recipient=document.createElement("h2");
+recipient.textContent=name;
+let description=document.createElement("p");
+description.textContent="تقديراً لمشاركتك في رحلة تعلم البرمجة.";
+let print=document.createElement("button");
+print.textContent="طباعة الشهادة";
+print.onclick=()=>window.print();
+box.append(title,subtitle,description,recipient,print);
+$("certOutput").replaceChildren(box);
+}
+
+function saveName(){
+let name=$("nameInput").value.trim();
+if(!name){alert("اكتبي الاسم");return;}
+localStorage.setItem("nexName",name);
+update();
+alert("تم حفظ الاسم");
+}
+
+function clearProgress(){
+if(!confirm("هل تريدين مسح التقدم؟"))return;
+completed=[];
+points=0;
+save();
+update();
+}
+
+function theme(){
+document.body.classList.toggle("light");
+localStorage.setItem("nexTheme",document.body.classList.contains("light")?"light":"dark");
+}
+
+if(localStorage.getItem("nexTheme")==="light"){
+document.body.classList.add("light");
+}
+$("nameInput").value=localStorage.getItem("nexName")||"";
+update();
+runCode();
+</script>
+</body>
+</html>
